@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DrukStats — Bhutan, measured.</title>
+  <meta name="description" content="Bhutan in numbers: population, economy, Gross National Happiness, forests and carbon — every figure with its source and year.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#/" aria-label="DrukStats home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30"><path d="M16 3 L27 16 L16 29 L5 16 Z" fill="#e07b1f"/><path d="M16 8 L22 16 L16 24 L10 16 Z" fill="#14532d"/></svg></span>
+        <span class="brand-text"><strong>DrukStats</strong><em>Bhutan, measured.</em></span>
+      </a>
+      <button id="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav id="main-nav" aria-label="Sections">
+        <a href="#/" data-route="">Overview</a>
+        <a href="#/people" data-route="people">People</a>
+        <a href="#/economy" data-route="economy">Economy</a>
+        <a href="#/happiness" data-route="happiness">Happiness</a>
+        <a href="#/environment" data-route="environment">Environment</a>
+        <a href="#/compare" data-route="compare">Compare</a>
+        <a href="#/sources" data-route="sources">Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="wrap"></main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>DrukStats</strong> — the Kingdom of Bhutan in numbers. Every figure names its
+      source and year; estimates are marked ≈ and derived figures say so.</p>
+      <p>Sources: World Bank · Centre for Bhutan &amp; GNH Studies · Druk Green Power
+      Corporation · Department of Tourism · National Statistics Bureau · CIA World
+      Factbook. Figures checked November 2026. <a href="#/sources">Full sources &amp; methods →</a></p>
+      <p class="fineprint">DrukStats is an independent statistics site made for the make.fun
+      “Make the best national statistics site” bounty. It is not affiliated with the
+      Royal Government of Bhutan or any of the sources listed.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
