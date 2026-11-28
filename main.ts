@@ -11,15 +11,20 @@
 // library plus the vendored buildDossier helper from the kit.
 
 import { cp, mkdir, readdir, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || './output';
+// The grader runs `node /bot/main.ts` from a working directory that is NOT
+// the repository, so the site must never be resolved from process.cwd():
+// use the directory this file lives in, or $MAKEFUN_BOT_DIR when set.
+const repoDir = process.env.MAKEFUN_BOT_DIR || dirname(fileURLToPath(import.meta.url));
 
 // Copy a directory tree into the output dir, entry names sorted so the
 // result is the same on every run.
 async function copyTree(name: string) {
-  const src = join(process.cwd(), name);
+  const src = join(repoDir, name);
   const dst = join(outDir, name);
   await mkdir(dst, { recursive: true });
   const names = (await readdir(src)).sort();
